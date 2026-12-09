@@ -1,0 +1,104 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a map on $K^d$, the $d$-simplex equation compares the two opposite orders of the $d+1$ vertex actions on the edge coordinates of a $d$-simplex. At each vertex the incident edges are ordered by their other endpoints, as in the rows of $MI_d$ in §3.1.",
+      "id": "edge-equation",
+      "lean_fragment": "abbrev BardakovSimplex.Edge (d : ℕ) := {e : Fin (d + 1) × Fin (d + 1) // e.1 < e.2}\n\n/-- The edge in slot `i` at vertex `v`, ordering the other endpoints increasingly. -/\ndef BardakovSimplex.incident {d : ℕ} (v : Fin (d + 1)) (i : Fin d) :\n    BardakovSimplex.Edge d :=\n  if h : i.val < v.val then\n    ⟨(i.castSucc, v), h⟩\n  else\n    ⟨(v, i.succ), by\n      change v.val < i.val + 1\n      omega⟩\n\n/-- Act on the edges incident to one vertex and leave the other edges fixed. -/\ndef BardakovSimplex.act {d : ℕ} {X : Type*}\n    (R : (Fin d → X) → Fin d → X) (v : Fin (d + 1))\n    (x : BardakovSimplex.Edge d → X) (e : BardakovSimplex.Edge d) : X :=\n  let a := e.val.1\n  let b := e.val.2\n  if v = a then\n    R (fun i => x (BardakovSimplex.incident v i)) ⟨b.val - 1, by\n      have hab := e.property\n      change a.val < b.val at hab\n      omega⟩\n  else if v = b then\n    R (fun i => x (BardakovSimplex.incident v i)) ⟨a.val, by\n      have hab := e.property\n      change a.val < b.val at hab\n      omega⟩\n  else\n    x e\n\n/-- The two compositions of all vertex actions in opposite orders agree. -/\ndef BardakovSimplex.IsSolution {d : ℕ} {X : Type*}\n    (R : (Fin d → X) → Fin d → X) : Prop :=\n  ∀ x : BardakovSimplex.Edge d → X,\n    (List.finRange (d + 1)).foldl (fun y v => BardakovSimplex.act R v y) x =\n      (List.finRange (d + 1)).foldr (BardakovSimplex.act R) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An affine map has the form $u\\mapsto Mu+c$, with a scalar matrix and a constant vector over the common ring $K$.",
+      "id": "scalar-affinity",
+      "lean_fragment": "def BardakovSimplex.IsAffine {d : ℕ} {K : Type*} [CommRing K]\n    (A : (Fin d → K) → Fin d → K) : Prop :=\n  ∃ (M : Fin d → Fin d → K) (c : Fin d → K),\n    ∀ x i, A x i = (∑ j, M i j * x j) + c i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The last output of $A$ and the first output of $B$ depend solely on the shared input $y$ and both equal $h(y)$ for the same function $h\\colon K\\to K$.",
+      "id": "defined-overlap",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [CommRing K] (n m : ℕ), 0 < n → 0 < m →\n    ∀ (A : (Fin (n + 1) → K) → Fin (n + 1) → K)\n      (B : (Fin (1 + m) → K) → Fin (1 + m) → K) (h : K → K),\n      (∀ x, A x (Fin.last n) = h (x (Fin.last n))) →\n      (∀ x, B x (Fin.castAdd m (0 : Fin 1)) = h (x (Fin.castAdd m (0 : Fin 1)))) →\n      BardakovSimplex.IsAffine A → BardakovSimplex.IsAffine B →\n      BardakovSimplex.IsSolution A → BardakovSimplex.IsSolution B →\n      BardakovSimplex.IsSolution (BardakovSimplex.oneAmalgam A B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must their $1$-amalgam $(A\\mathbin{\\#_1}B)(x,y,z)=(f(x,y),h(y),g(y,z))$ satisfy the $(n+1+m)$-simplex equation?",
+      "id": "amalgam-map",
+      "lean_fragment": "def BardakovSimplex.oneAmalgam {n m : ℕ} {X : Type*}\n    (A : (Fin (n + 1) → X) → Fin (n + 1) → X)\n    (B : (Fin (1 + m) → X) → Fin (1 + m) → X)\n    (x : Fin (n + (1 + m)) → X) : Fin (n + (1 + m)) → X :=\n  Fin.addCases\n    (fun i => A (fun j => x ⟨j.val, by omega⟩) i.castSucc)\n    (fun i => B (fun j => x (Fin.natAdd n j)) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,m>0$ be integers and let $K$ be a commutative ring. Suppose $A\\colon K^{n+1}\\to K^{n+1}$ and $B\\colon K^{1+m}\\to K^{1+m}$ are affine solutions of the $(n+1)$- and $(m+1)$-simplex equations, respectively. Suppose the two maps have a common one-coordinate overlap in the sense of Definition 4.6, so $A(x,y)=(f(x,y),h(y))$ and $B(y,z)=(h(y),g(y,z))$ for $x\\in K^n$, $y\\in K$, and $z\\in K^m$. Must their $1$-amalgam $(A\\mathbin{\\#_1}B)(x,y,z)=(f(x,y),h(y),g(y,z))$ satisfy the $(n+1+m)$-simplex equation?",
+      "id": "universal-closure",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [CommRing K] (n m : ℕ), 0 < n → 0 < m →\n    ∀ (A : (Fin (n + 1) → K) → Fin (n + 1) → K)\n      (B : (Fin (1 + m) → K) → Fin (1 + m) → K) (h : K → K),\n      (∀ x, A x (Fin.last n) = h (x (Fin.last n))) →\n      (∀ x, B x (Fin.castAdd m (0 : Fin 1)) = h (x (Fin.castAdd m (0 : Fin 1)))) →\n      BardakovSimplex.IsAffine A → BardakovSimplex.IsAffine B →\n      BardakovSimplex.IsSolution A → BardakovSimplex.IsSolution B →\n      BardakovSimplex.IsSolution (BardakovSimplex.oneAmalgam A B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e262c6d6d691aafa3e279c320a199b96bccca99",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the universal closure assertion for the one-coordinate construction. Over the rationals a translation and a sign change in the two blocks combine to give different results in the two composition orders.",
+      "credit": "V. Bardakov, B. Chuzinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya and V. Leshkov posed the affine question in arXiv:2206.08906v1 in 2022. Definition 4.6 and Theorem 4.7 in the same work give the construction and the compatibility criterion.",
+      "motivation": "The authors ask whether the linear closure result for a defined 1-amalgam carries over to affine simplex solutions.",
+      "statement": "Let $n,m>0$ be integers and let $K$ be a commutative ring. Suppose $A\\colon K^{n+1}\\to K^{n+1}$ and $B\\colon K^{1+m}\\to K^{1+m}$ are affine solutions of the $(n+1)$- and $(m+1)$-simplex equations, respectively. Suppose the two maps have a common one-coordinate overlap in the sense of Definition 4.6, so $A(x,y)=(f(x,y),h(y))$ and $B(y,z)=(h(y),g(y,z))$ for $x\\in K^n$, $y\\in K$, and $z\\in K^m$. Must their $1$-amalgam $(A\\mathbin{\\#_1}B)(x,y,z)=(f(x,y),h(y),g(y,z))$ satisfy the $(n+1+m)$-simplex equation?",
+      "title": "Bardakov et al., Question 4.17(1) on 1-amalgams of affine simplex solutions"
+    },
+    "zh": {
+      "contribution": "Lean 目标表达单坐标拼接的全称封闭性。有理数上的输入解分别含平移和取负，拼接后两种复合顺序在同一条边上给出不同值。",
+      "credit": "V. Bardakov、B. Chuzinov、I. Emel’yanenkov、M. Ivanov、T. Kozlovskaya 与 V. Leshkov 在 2022 年的 arXiv:2206.08906v1 提出仿射问题。同文定义 4.6 和定理 4.7 给出拼接构造及相容判据。",
+      "motivation": "作者先证明有定义的线性 1-拼接仍给出单纯形方程的解，继而询问该结论是否延伸到仿射映射。",
+      "statement": "设 $n,m>0$ 为整数，$K$ 为交换环。设 $A\\colon K^{n+1}\\to K^{n+1}$ 和 $B\\colon K^{1+m}\\to K^{1+m}$ 分别是 $(n+1)$-单纯形方程和 $(m+1)$-单纯形方程的仿射解。假设两张映射满足定义 4.6 的单坐标重叠条件，即对 $x\\in K^n$、$y\\in K$ 和 $z\\in K^m$ 有 $A(x,y)=(f(x,y),h(y))$ 和 $B(y,z)=(h(y),g(y,z))$。它们的 $1$-拼接 $(A\\mathbin{\\#_1}B)(x,y,z)=(f(x,y),h(y),g(y,z))$ 是否一定满足 $(n+1+m)$-单纯形方程？",
+      "title": "Bardakov 等人的问题 4.17(1)（单纯形方程仿射解的 1-拼接）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023333-142D-BardakovAffineOneAmalgam",
+  "review_scope": {
+    "boundary_cases": "The least allowed residual dimensions are n=m=1. The overlap occurs at the last slot of A and first slot of B. The amalgam has three slots in these dimensions.",
+    "correspondence": {
+      "conclusion": "The defined 1-amalgam is asserted to solve the (n+1+m)-simplex equation.",
+      "correspondence": "The English and Chinese statements, frozen manuscript and official Target.lean agree on the arities, affine condition, common output, amalgam and equation.",
+      "definitions": "Definition 4.6 supplies the shared-component construction. Theorem 4.7 gives the admissible arities and the compatibility criterion. Sections 3.1–3.2 give the equation and its index matrix. Section 4.3 uses the scalar-matrix setting for the linear antecedent.",
+      "hypotheses": "For positive n,m, the affine maps A and B over a common commutative ring solve the (n+1)- and (1+m)-simplex equations. Their last and first output coordinates respectively are the same unary function of the shared input.",
+      "reviewer": "site-review-tDkc_aXwDoGtNSPWQOxt7OyeCpsRW4JF0XisfqbML4w",
+      "scope": "The affirmative closure question is for k=1. The k=0 block construction and the rational compatibility question have separate source scopes.",
+      "source_statement": "arXiv:2206.08906v1, §4.3, p. 21, Question 4.17(1), asks whether the k-amalgam of affine solutions gives a solution for k=0 and/or k=1. The registered question is the k=1 assertion."
+    },
+    "dependencies": "The mathematical correspondence uses the v1 equation, Definition 4.6, Theorem 4.7, Example 4.9 and Proposition 4.16. The formal target imports Mathlib.Algebra.BigOperators.Fin.",
+    "domains": "Total scalar-matrix affine maps on finite powers of a common commutative ring. The preprint asks the question without naming a base ring. The setting covers the real and residue-ring examples relevant to its affine discussion.",
+    "nonvacuity": "A(x,y)=(x+1,y) and B(y,z)=(y,−z) are affine Yang–Baxter solutions with h(y)=y. On the common edge of the first and fourth vertices, their amalgam acts through translation and negation in opposite orders.",
+    "preparer": "site-publication-3e262c6d6d691aafa3e279c320a199b96bccca99",
+    "reviewer": "site-review-tDkc_aXwDoGtNSPWQOxt7OyeCpsRW4JF0XisfqbML4w",
+    "source_sha256": "4d15d1a271cd11000d69d18dd0c371636dedace9c8bae846da050aef4e9037c7",
+    "target_digest": "6b2442f58121aa433a5c5370806e966cc9b450ad982821f5dc598688f9f4aa5a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "V. G. Bardakov",
+      "B. B. Chuzinov",
+      "I. A. Emelyanenkov",
+      "M. E. Ivanov",
+      "T. A. Kozlovskaya",
+      "V. E. Leshkov"
+    ],
+    "locator": "arXiv:2206.08906v1, §4.3, p. 21, Question 4.17(1), k=1. Definition 4.6, p. 16, specifies when the amalgam is defined.",
+    "path": "README.md",
+    "prior_credit": "Bardakov et al., Definition 4.6 and Theorem 4.7 give the construction and its mixed-coordinate criterion. Example 4.9 gives the criterion for two Yang–Baxter maps. Proposition 4.16 establishes the linear case when the 1-amalgam is defined. Question 4.17(1) asks about the affine case in arXiv v1.",
+    "revision": "3e262c6d6d691aafa3e279c320a199b96bccca99",
+    "sha256": "4d15d1a271cd11000d69d18dd0c371636dedace9c8bae846da050aef4e9037c7"
+  },
+  "source_digest": "4d15d1a271cd11000d69d18dd0c371636dedace9c8bae846da050aef4e9037c7",
+  "sources": {
+    "README.md": {
+      "sha256": "4d15d1a271cd11000d69d18dd0c371636dedace9c8bae846da050aef4e9037c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\n\nopen scoped BigOperators\n\n/-- Edges of the simplex, written with their smaller endpoint first. -/\nabbrev BardakovSimplex.Edge (d : ℕ) := {e : Fin (d + 1) × Fin (d + 1) // e.1 < e.2}\n\n/-- The edge in slot `i` at vertex `v`, ordering the other endpoints increasingly. -/\ndef BardakovSimplex.incident {d : ℕ} (v : Fin (d + 1)) (i : Fin d) :\n    BardakovSimplex.Edge d :=\n  if h : i.val < v.val then\n    ⟨(i.castSucc, v), h⟩\n  else\n    ⟨(v, i.succ), by\n      change v.val < i.val + 1\n      omega⟩\n\n/-- Act on the edges incident to one vertex and leave the other edges fixed. -/\ndef BardakovSimplex.act {d : ℕ} {X : Type*}\n    (R : (Fin d → X) → Fin d → X) (v : Fin (d + 1))\n    (x : BardakovSimplex.Edge d → X) (e : BardakovSimplex.Edge d) : X :=\n  let a := e.val.1\n  let b := e.val.2\n  if v = a then\n    R (fun i => x (BardakovSimplex.incident v i)) ⟨b.val - 1, by\n      have hab := e.property\n      change a.val < b.val at hab\n      omega⟩\n  else if v = b then\n    R (fun i => x (BardakovSimplex.incident v i)) ⟨a.val, by\n      have hab := e.property\n      change a.val < b.val at hab\n      omega⟩\n  else\n    x e\n\n/-- The two compositions of all vertex actions in opposite orders agree. -/\ndef BardakovSimplex.IsSolution {d : ℕ} {X : Type*}\n    (R : (Fin d → X) → Fin d → X) : Prop :=\n  ∀ x : BardakovSimplex.Edge d → X,\n    (List.finRange (d + 1)).foldl (fun y v => BardakovSimplex.act R v y) x =\n      (List.finRange (d + 1)).foldr (BardakovSimplex.act R) x\n\n/-- An affine coordinate map is a scalar matrix plus a translation vector. -/\ndef BardakovSimplex.IsAffine {d : ℕ} {K : Type*} [CommRing K]\n    (A : (Fin d → K) → Fin d → K) : Prop :=\n  ∃ (M : Fin d → Fin d → K) (c : Fin d → K),\n    ∀ x i, A x i = (∑ j, M i j * x j) + c i\n\n/-- The shared coordinate is computed using the first output of `B`. -/\ndef BardakovSimplex.oneAmalgam {n m : ℕ} {X : Type*}\n    (A : (Fin (n + 1) → X) → Fin (n + 1) → X)\n    (B : (Fin (1 + m) → X) → Fin (1 + m) → X)\n    (x : Fin (n + (1 + m)) → X) : Fin (n + (1 + m)) → X :=\n  Fin.addCases\n    (fun i => A (fun j => x ⟨j.val, by omega⟩) i.castSucc)\n    (fun i => B (fun j => x (Fin.natAdd n j)) i)\n\n/-- Bardakov et al., arXiv:2206.08906v1, Question 4.17(1) for `k = 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [CommRing K] (n m : ℕ), 0 < n → 0 < m →\n    ∀ (A : (Fin (n + 1) → K) → Fin (n + 1) → K)\n      (B : (Fin (1 + m) → K) → Fin (1 + m) → K) (h : K → K),\n      (∀ x, A x (Fin.last n) = h (x (Fin.last n))) →\n      (∀ x, B x (Fin.castAdd m (0 : Fin 1)) = h (x (Fin.castAdd m (0 : Fin 1)))) →\n      BardakovSimplex.IsAffine A → BardakovSimplex.IsAffine B →\n      BardakovSimplex.IsSolution A → BardakovSimplex.IsSolution B →\n      BardakovSimplex.IsSolution (BardakovSimplex.oneAmalgam A B)\n",
+    "state": "preparing",
+    "target_digest": "6b2442f58121aa433a5c5370806e966cc9b450ad982821f5dc598688f9f4aa5a"
+  },
+  "target_id": "proposition"
+}

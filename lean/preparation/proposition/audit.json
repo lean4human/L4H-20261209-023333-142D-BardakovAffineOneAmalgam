@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d=2 the rows are 12, 13, 23. At d=3 the rows are 123, 145, 246, 356. The two folds may label the sides in either order since the conclusion is an equality.",
+      "clause": "edge-equation",
+      "conclusion": "The left and right folds apply the d+1 vertex actions in opposite orders and compare their full outputs.",
+      "definitions": "Edge is the increasing pair of endpoints. At vertex v, incident chooses the increasing list of other endpoints. The act function uses slot b−1 at the smaller endpoint a, slot a at the larger endpoint b, and fixes a disjoint edge.",
+      "dependencies": "Fin, List.finRange and equality of the edge-label functions implement arXiv v1 §3.1–3.2. Lexicographic edge labels give the first row 1 through d and the paper’s shifted MI_(d−1) recurrence on the other vertices.",
+      "hypotheses": "The map has d inputs and outputs over the same set. The set-theoretic equation on p. 12 requires equality of the two compositions as maps.",
+      "nonvacuity": "The identity map solves the equation in every arity, and nonidentity affine Yang–Baxter maps also meet it.",
+      "quantifiers": "IsSolution ranges over every assignment of scalars to the edges of the d-simplex.",
+      "scope_and_credit": "Bardakov et al., arXiv v1, pp. 11–12, specify the multi-index matrix and the set-theoretic solution convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector yields the linear subclass. The commutative-ring formulation includes real coefficients and the residue-ring setting discussed in the paper.",
+      "clause": "scalar-affinity",
+      "conclusion": "The property admits affine coordinate maps with any translation vector, including the zero vector.",
+      "definitions": "In output coordinate i the target uses the finite scalar sum Σ_j M(i,j)x(j) plus the constant c(i).",
+      "dependencies": "Mathlib finite sums and CommRing supply the operations in the matrix formula.",
+      "hypotheses": "The two maps share the same commutative scalar ring K. This is the registration’s scalar interpretation of the affine case, for which Question 4.17(1) specifies no base ring.",
+      "nonvacuity": "Over ℚ, (x,y) ↦ (x+1,y) uses the identity matrix and the translation vector (1,0).",
+      "quantifiers": "For each input map the property asks for one coefficient matrix and one translation vector that work for all input tuples and output coordinates.",
+      "scope_and_credit": "The paper’s introduction discusses affine maps on residue rings. Section 4.3 poses the affine question after its scalar-matrix argument for linear maps in Proposition 4.16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=m=1, A has overlap at its second coordinate and B at its first.",
+      "clause": "defined-overlap",
+      "conclusion": "The equations on the two outputs are precisely the condition that the 1-amalgam is defined.",
+      "definitions": "Fin.last n is the (n+1)st slot. Fin.castAdd m applied to zero is the first slot of the 1+m input. The two hypotheses give exactly the values of the shared output in those slots.",
+      "dependencies": "Definition 4.6 and Theorem 4.7 in arXiv v1, p. 16.",
+      "hypotheses": "Both overlapping output coordinates must depend only on their respective shared input and equal the same h there.",
+      "nonvacuity": "A(x,y)=(x+1,y) and B(y,z)=(y,−z) meet the two overlap equations with h as the identity.",
+      "quantifiers": "For each ring, positive residual arities and both maps, one shared function h works on every input tuple of A and on every input tuple of B.",
+      "scope_and_credit": "The overlap convention is the k=1 specialization of the construction of Bardakov et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=m=1 exactly three coordinates remain, in the order of Example 4.9.",
+      "clause": "amalgam-map",
+      "conclusion": "The resulting tuple consists of f(x,y), h(y), and g(y,z), with exactly one copy of h(y).",
+      "definitions": "Fin.addCases copies the first n outputs from A evaluated on the first n+1 inputs, then all 1+m outputs from B evaluated on the final 1+m inputs.",
+      "dependencies": "The finite tuple embeddings put the two copies of the shared input at coordinate n in zero-based indexing.",
+      "hypotheses": "The common output h(y) in the two maps is available from B’s first output by the overlap hypotheses.",
+      "nonvacuity": "For the paired Yang–Baxter maps with h=id this formula gives (x+1,y,−z).",
+      "quantifiers": "The amalgam acts on every input tuple in K^(n+1+m).",
+      "scope_and_credit": "Definition 4.6 gives the general k-amalgam and Example 4.9 writes the 1-amalgam of the two Yang–Baxter maps explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive residual arities include n=m=1. No invertibility condition appears in the set-theoretic definition. The particular counterexample uses affine bijections.",
+      "clause": "universal-closure",
+      "conclusion": "The amalgam is required to solve the output simplex equation under every such choice.",
+      "definitions": "The input arities are n+1 and 1+m, and the output arity is n+1+m.",
+      "dependencies": "The source question follows the linear closure result of Proposition 4.16. Example 4.9 identifies the mixed-coordinate equation for the smallest input arities.",
+      "hypotheses": "The two maps are affine and each solves its respective simplex equation. Their overlap is defined by the common h.",
+      "nonvacuity": "The rational affine Yang–Baxter pair with overlap h=id satisfies the hypotheses. In its amalgam, the two compositions give 1 and −1 on edge (0,3) of the all-zero tuple.",
+      "quantifiers": "The affirmative proposition is universal in the common scalar ring, n,m>0, the two affine input solutions and their shared component.",
+      "scope_and_credit": "All six authors of the 17 June 2022 preprint are credited. This is the yes-or-no k=1 subquestion in Question 4.17(1). The disproof is independently checked against the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7fe729656ebee65264a6f2a3ea4b0511c23182f6323b785c22408a1c14262170",
+  "repository": "lean4human/L4H-20261209-023333-142D-BardakovAffineOneAmalgam",
+  "reviewer_operation": "site-review-tDkc_aXwDoGtNSPWQOxt7OyeCpsRW4JF0XisfqbML4w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question on p. 21 follows the linear theorem and asks explicitly about k=1. The definition and theorem on pp. 16–17 supply the positive residual dimensions, common overlap and output equation. Example 4.9 checks the same construction with the tetrahedron equation in the smallest dimensions. The affirmative proposition can be resolved by proving closure or by refuting it with a valid pair. The exact Target.lean expresses this proposition, and the source registration cites the six authors and the verified arXiv version.",
+  "source_digest": "4d15d1a271cd11000d69d18dd0c371636dedace9c8bae846da050aef4e9037c7",
+  "target_id": "proposition"
+}

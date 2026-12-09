@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023333-142D-BardakovAffineOneAmalgam",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,m>0$ be integers and let $K$ be a commutative ring. Suppose $A\\colon K^{n+1}\\to K^{n+1}$ and $B\\colon K^{1+m}\\to K^{1+m}$ are affine solutions of the $(n+1)$- and $(m+1)$-simplex equations, respectively. Suppose the two maps have a common one-coordinate overlap in the sense of Definition 4.6, so $A(x,y)=(f(x,y),h(y))$ and $B(y,z)=(h(y),g(y,z))$ for $x\\in K^n$, $y\\in K$, and $z\\in K^m$. Must their $1$-amalgam $(A\\mathbin{\\#_1}B)(x,y,z)=(f(x,y),h(y),g(y,z))$ satisfy the $(n+1+m)$-simplex equation?",
+          "title": "Bardakov et al., Question 4.17(1) on 1-amalgams of affine simplex solutions",
+          "value": "The question asks whether the closure under defined 1-amalgams in the linear case extends to affine maps, which may have translation terms."
+        },
+        "zh": {
+          "statement": "设 $n,m>0$ 为整数，$K$ 为交换环。设 $A\\colon K^{n+1}\\to K^{n+1}$ 和 $B\\colon K^{1+m}\\to K^{1+m}$ 分别是 $(n+1)$-单纯形方程和 $(m+1)$-单纯形方程的仿射解。假设两张映射满足定义 4.6 的单坐标重叠条件，即对 $x\\in K^n$、$y\\in K$ 和 $z\\in K^m$ 有 $A(x,y)=(f(x,y),h(y))$ 和 $B(y,z)=(h(y),g(y,z))$。它们的 $1$-拼接 $(A\\mathbin{\\#_1}B)(x,y,z)=(f(x,y),h(y),g(y,z))$ 是否一定满足 $(n+1+m)$-单纯形方程？",
+          "title": "Bardakov 等人的问题 4.17(1)（单纯形方程仿射解的 1-拼接）",
+          "value": "线性解在 1-拼接有定义时仍给出解。本题考察加入平移项后这一封闭性是否仍成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. G. Bardakov",
+          "B. B. Chuzinov",
+          "I. A. Emelyanenkov",
+          "M. E. Ivanov",
+          "T. A. Kozlovskaya",
+          "V. E. Leshkov"
+        ],
+        "locator": "arXiv:2206.08906v1, §4.3, p. 21, Question 4.17(1), k=1. Definition 4.6, p. 16, specifies when the amalgam is defined.",
+        "path": "README.md",
+        "prior_credit": "Bardakov et al., Definition 4.6 and Theorem 4.7 give the construction and its mixed-coordinate criterion. Example 4.9 gives the criterion for two Yang–Baxter maps. Proposition 4.16 establishes the linear case when the 1-amalgam is defined. Question 4.17(1) asks about the affine case in arXiv v1.",
+        "revision": "3e262c6d6d691aafa3e279c320a199b96bccca99",
+        "sha256": "4d15d1a271cd11000d69d18dd0c371636dedace9c8bae846da050aef4e9037c7"
+      },
+      "state": "preparing",
+      "target_digest": "6b2442f58121aa433a5c5370806e966cc9b450ad982821f5dc598688f9f4aa5a"
+    }
+  }
 }
